@@ -36,6 +36,8 @@ where = ["src"]
 line-length = 120
 target-version = "py311"
 src = ["src", "tests"]
+# 排除虚拟环境与打包产物（CI 中 pip install . 会生成 build/ 副本，避免误扫描）
+exclude = [".venv", "build", "dist", ".eggs"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM"]
