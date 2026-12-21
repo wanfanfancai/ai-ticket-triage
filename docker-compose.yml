@@ -1,0 +1,17 @@
+services:
+  inquiry-radar:
+    build: .
+    image: inquiry-radar:1.0.0
+    ports:
+      - "8000:8000"
+    environment:
+      INQUIRY_ENVIRONMENT: production
+      INQUIRY_SEED_ON_STARTUP: "true"
+      INQUIRY_API_KEY: ""
+      INQUIRY_LOG_LEVEL: INFO
+    volumes:
+      - inquiry-data:/data
+    restart: unless-stopped
+
+volumes:
+  inquiry-data:

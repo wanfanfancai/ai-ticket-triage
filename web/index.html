@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>询盘雷达 · 外贸询盘智能分级与回复助手</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c2740b'/%3E%3Cpath d='M8 21l5-6 4 4 7-9' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">◈</div>
+      <div>
+        <div class="brand-name">询盘雷达</div>
+        <div class="brand-sub">Inquiry Radar · MVP</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-view="dashboard"><span>▦</span>工作台</button>
+      <button class="nav-item" data-view="inbox"><span>✉</span>询盘收件箱</button>
+      <button class="nav-item" data-view="eval"><span>◎</span>分级评估</button>
+      <button class="nav-item" data-view="events"><span>≡</span>审计日志</button>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="dot"></div>
+      <div>
+        <div>HORIZON LUMEN 恒曜照明</div>
+        <div class="muted small">销售运营 · 演示环境</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="viewTitle">工作台</h1>
+        <p id="viewSub" class="muted">今天的询盘，先看这里</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="simulateBtn" class="btn ghost">＋ 模拟询盘接入</button>
+        <button id="refreshBtn" class="btn">刷新</button>
+      </div>
+    </header>
+
+    <section id="view-dashboard" class="view"></section>
+
+    <section id="view-inbox" class="view hidden">
+      <div class="inbox-toolbar">
+        <input id="searchInput" class="search" type="search" placeholder="搜索公司 / 主题 / 正文关键词" />
+        <div class="chips" id="gradeChips">
+          <button class="chip active" data-grade="all">全部</button>
+          <button class="chip" data-grade="A">A · 高价值</button>
+          <button class="chip" data-grade="B">B · 潜力</button>
+          <button class="chip" data-grade="C">C · 待补信息</button>
+          <button class="chip" data-grade="D">D · 归档</button>
+        </div>
+        <select id="statusSelect" class="select">
+          <option value="all">全部状态</option>
+          <option value="pending">待处理</option>
+          <option value="approved">已发送（模拟）</option>
+          <option value="escalated">转人工</option>
+          <option value="rejected">已归档</option>
+        </select>
+      </div>
+      <div class="inbox-split">
+        <div class="inbox-list" id="inboxList"></div>
+        <div class="detail" id="detailPanel">
+          <div class="empty">← 选择一条询盘，查看自动分析与回复草稿</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-eval" class="view hidden"></section>
+    <section id="view-events" class="view hidden"></section>
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>

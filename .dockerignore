@@ -1,0 +1,14 @@
+.venv
+.git
+.github
+.pytest_cache
+__pycache__
+*.pyc
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/server*.log
+shot-*.png
+docs
+*.md
+!README.md
